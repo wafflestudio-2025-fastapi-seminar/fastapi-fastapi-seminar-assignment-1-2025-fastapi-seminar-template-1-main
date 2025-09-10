@@ -63,7 +63,7 @@ def client_with_multiple_users() -> Generator[TestClient, None, None]:
                 "height": (165.3+i),
                 "bio": f"안녕하세요! 저는 {i}번째 사용자입니다."
             }
-            user_db[i] = req
+            client.post("/api/users/", json=req)
         yield client
     
     client.close()
