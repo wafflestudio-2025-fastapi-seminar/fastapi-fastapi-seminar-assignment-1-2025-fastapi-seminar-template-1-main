@@ -28,22 +28,22 @@ def user_list() -> dict[int, dict]:
     return user_db
 
 @pytest.fixture
-def create_user_req() -> CreateUserRequest:
-    return CreateUserRequest(
-        name="김와플",
-        phone_number="010-1234-5678",
-        height=175.5
-    )
-    
+def create_user_req() -> dict:
+    return {
+        "name": "김와플",
+        "phone_number": "010-1234-5678",
+        "height": 175.5
+    }
+
 @pytest.fixture
-def create_user_req_with_bio() -> CreateUserRequest:
-    return CreateUserRequest(
-        name="이와플",
-        phone_number="010-1111-2222",
-        height=182.5,
-        bio="안녕하세요"
-    )
-    
+def create_user_req_with_bio() -> dict:
+    return {
+        "name": "이와플",
+        "phone_number": "010-1111-2222",
+        "height": 182.5,
+        "bio": "안녕하세요"
+    }
+
 @pytest.fixture
 def create_user_req_invalid_number() -> dict[str, str | float]:
     return {
